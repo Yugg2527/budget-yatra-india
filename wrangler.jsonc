@@ -1,1 +1,10 @@
-{"name":"budget-yatra-india","compatibility_date":"2026-12-17","workers_dev":false,"preview_urls":false,"assets":{"directory":"."}}
+{
+  "name": "budget-yatra-india",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  }
+}
