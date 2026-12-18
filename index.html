@@ -272,6 +272,13 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
   .state-grid{grid-template-columns:repeat(5,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* related guides: exactly 3 cards, one crawlable link per card */
+.related .grid{grid-template-columns:repeat(3,1fr)}
+.related-link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.related-link:hover h3,.related-link:focus-visible h3{color:var(--teal2)}
+.related-link:focus-visible{outline:3px solid var(--marigold);outline-offset:-3px}
+@media(max-width:900px){.related .grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.related .grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1494,12 +1501,49 @@ function affiliateBox(p){
  +'<p class="aff-disclosure"><strong>Affiliate disclosure:</strong> As an Amazon Associate we earn from qualifying purchases. If you buy through these Amazon.in links, we may earn a small commission at no extra cost to you. Product images are illustrative of each category, not photos of a specific item. Prices and availability can change — please check on Amazon.in before buying.</p>'
  +'<div class="aff-grid">'+items+'</div></aside>';
 }
+/* Related guides: exactly 3 per post, hand-picked by relevance — same
+   state/theme first (Jyotirlinga towns together, Indore-circuit trips
+   together, Ratlam weekends together), then similar trip type
+   (weekend / train journeys). A post never links to itself. */
+var RELATED={
+ goa:['jaipur','pachmarhi','irctc'],
+ varanasi:['ujjain','omkareshwar','maheshwar'],
+ jaipur:['weekend-ratlam','goa','irctc'],
+ pachmarhi:['mandu','maheshwar','weekend-ratlam'],
+ sarafa:['mandu','maheshwar','omkareshwar'],
+ maheshwar:['omkareshwar','mandu','sarafa'],
+ ujjain:['omkareshwar','varanasi','weekend-ratlam'],
+ mandu:['sarafa','maheshwar','pachmarhi'],
+ omkareshwar:['ujjain','maheshwar','varanasi'],
+ 'weekend-ratlam':['ujjain','mandu','jaipur'],
+ irctc:['goa','jaipur','varanasi']
+};
+function relatedPosts(p){
+ var rel=(RELATED[p.id]||[]).map(function(id){
+   return POSTS.filter(function(x){return x.id===id})[0];
+ }).filter(function(x){return x&&x.id!==p.id});
+ /* Fallback for a future post without a hand-picked list: same state,
+    then shared category, then the rest — always topped up to 3. */
+ if(rel.length<3){
+  POSTS.filter(function(x){return x.id!==p.id&&(x.states||[x.state]).some(function(st){return (p.states||[p.state]).indexOf(st)>-1})})
+   .concat(POSTS.filter(function(x){return x.id!==p.id&&x.cats.some(function(c){return p.cats.indexOf(c)>-1})}))
+   .concat(POSTS.filter(function(x){return x.id!==p.id}))
+   .forEach(function(x){if(rel.length<3&&rel.indexOf(x)===-1)rel.push(x)});
+ }
+ return rel.slice(0,3);
+}
+function relatedCard(p){
+ /* One crawlable /blog/<slug>/ link per card, wrapping the whole card. */
+ return '<article class="card">'+link('post:'+p.id,
+  '<img src="'+p.img+'" alt="'+p.alt+'" loading="lazy"><div class="body">'
+  +'<div class="tagrow"><span class="tag state-tag">'+p.state+'</span><span class="tag">'+p.cat+'</span></div>'
+  +'<h3>'+p.title+'</h3><p>'+p.excerpt+'</p>'
+  +'<div class="meta"><span>📍 '+p.place+'</span><span>⏱ '+p.read+'</span><span>Budget <b>'+p.budget+'</b></span></div>'
+  +'<span class="read">Read the full guide →</span></div>','related-link')+'</article>';
+}
 function post(id){
  var p=POSTS.filter(function(x){return x.id===id})[0]||POSTS[0];
- var rel=POSTS.filter(function(x){return x.id!==p.id&&(x.states||[x.state]).some(function(st){return (p.states||[p.state]).indexOf(st)>-1})})
-  .concat(POSTS.filter(function(x){return x.id!==p.id&&x.cats.some(function(c){return p.cats.indexOf(c)>-1})}))
-  .concat(POSTS.filter(function(x){return x.id!==p.id}))
-  .filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,4);
+ var rel=relatedPosts(p);
  app.innerHTML='<article class="article">'
  +'<nav class="crumbs" aria-label="Breadcrumb">'+link('home','Home')+'<span>›</span>'
  +link('states','All states')+'<span>›</span>'
@@ -1512,9 +1556,11 @@ function post(id){
  +'<div class="tipbox"><b>Enjoyed this guide?</b>Keep exploring: Goa has just joined Varanasi, Jaipur, Pachmarhi, Maheshwar and Sarafa Bazaar on the blog. Prices are estimates checked in December 2026; confirm fares and timings before you travel.</div>'
  +newsletter(p)
  +'</article>'
- +'<div class="related"><div class="sec-head"><div><p class="eyebrow">Keep travelling</p><h2>More from '+p.state+' &amp; beyond</h2></div>'
- +link('state:'+p.state,'All '+p.state+' guides →','chip')+'</div>'
- +'<div class="grid">'+rel.map(card).join('')+'</div></div>';
+ +'<section class="related" aria-labelledby="related-guides-heading"><div class="sec-head"><div><p class="eyebrow">Keep travelling</p>'
+ +'<h2 id="related-guides-heading">Related guides</h2>'
+ +'<p>Three more budget trips to plan next — same state or theme first, then similar weekends.</p></div>'
+ +link('state:'+p.state,(p.state==='All India'?'All India guides →':'All '+p.state+' guides →'),'chip')+'</div>'
+ +'<div class="grid">'+rel.map(relatedCard).join('')+'</div></section>';
 }
 function about(){
  app.innerHTML='<article class="article">'
