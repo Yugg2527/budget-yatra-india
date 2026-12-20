@@ -169,6 +169,10 @@ a.tag{border:0;cursor:pointer;text-decoration:none}
 .news.post-news{grid-template-columns:1fr;margin:30px 0 6px;padding:28px}
 .news.post-news h2{font-size:1.6rem}
 .news.post-news .eyebrow{color:#ffc95e}
+/* compact top-of-post variant, shown before the article body */
+.news.post-news-top{margin:6px 0 28px;padding:22px 24px;gap:16px}
+.news.post-news-top h2{font-size:1.35rem}
+.news.post-news-top p{margin-top:6px}
 /* article */
 .article{max-width:780px;margin:0 auto;padding:36px 20px 10px}
 .back{background:none;border:0;color:var(--teal2);font-weight:800;padding:8px 0;text-decoration:none;display:inline-block}
@@ -1336,14 +1340,14 @@ function card(p){
  +'<div class="meta"><span>📍 '+p.place+'</span><span>⏱ '+p.read+'</span><span>Budget <b>'+p.budget+'</b></span></div>'
  +link('post:'+p.id,'Read the full guide →','read')+'</div></article>';
 }
-function newsletter(post){
- var inner='<div class="news'+(post?' post-news':'')+'"><div>'
+function newsletter(post,top){
+ var inner='<div class="news'+(post?' post-news':'')+(top?' post-news-top':'')+'"><div>'
  +'<p class="eyebrow">The Weekend Yatra Letter</p><h2>'
- +(post?'Planning your next yatra after '+post.place+'?':'One budget trip plan, every Friday')+'</h2>'
- +'<p>'+(post?'Get one ready-to-use budget trip plan with exact costs in your inbox every Friday — the next weekend, sorted before you ask for leave.':'A ready-to-use 2-day itinerary with exact costs, timed for your weekend leave.')
+ +(top?'Get one budget trip plan every Friday':post?'Planning your next yatra after '+post.place+'?':'One budget trip plan, every Friday')+'</h2>'
+ +'<p>'+(top?'A ready-to-use 2-day itinerary with exact costs in your inbox every Friday, timed for your weekend leave.':post?'Get one ready-to-use budget trip plan with exact costs in your inbox every Friday — the next weekend, sorted before you ask for leave.':'A ready-to-use 2-day itinerary with exact costs, timed for your weekend leave.')
  +' Free, no spam, unsubscribe anytime.</p></div>'
- +'<form action="https://buttondown.com/api/emails/embed-subscribe/budgetyatraindia" method="post" target="_blank">'
- +'<input type="email" name="email" required placeholder="Your email address" aria-label="Email address" autocomplete="email">'
+ +'<form action="https://buttondown.com/api/emails/embed-subscribe/budgetyatraindia" method="post" target="_blank" aria-label="Subscribe to The Weekend Yatra Letter'+(top?' (top of post)':post?' (end of post)':'')+'">'
+ +'<input type="email" name="email" required placeholder="Your email address" aria-label="Email address'+(top?' (top of post)':post?' (end of post)':'')+'" autocomplete="email">'
  +'<input type="hidden" name="embed" value="1">'
  +'<button class="btn" type="submit">Join free</button>'
  +'<span class="note">You will get a confirmation email from Buttondown — click the link in it to confirm your subscription. Powered by Buttondown.</span></form>'
@@ -1620,6 +1624,7 @@ function post(id){
  +'<figure><img src="'+p.img+'" alt="'+p.alt+'" data-pin-media="'+SITE+'/assets/pins/'+postSlug(p)+'-pin.jpg" data-pin-description="'+esc(p.title)+' — '+esc(p.excerpt)+'"><figcaption>'+p.cap+'</figcaption></figure>'
  +'<img class="pin-img" src="assets/pins/'+postSlug(p)+'-pin.jpg" data-pin-media="'+SITE+'/assets/pins/'+postSlug(p)+'-pin.jpg" data-pin-description="'+esc(p.title)+' — '+esc(p.excerpt)+'" alt="'+p.alt+'" width="1000" height="1500" loading="lazy" aria-hidden="true">'
  +'<div class="glance">'+p.glance.map(function(g){return '<div><span>'+g[0]+'</span><b>'+g[1]+'</b></div>'}).join('')+'</div>'
+ +newsletter(p,true)
  +(p.body.indexOf('<h2 id="faq">')>-1?p.body.replace('<h2 id="faq">',affiliateBox(p)+'<h2 id="faq">'):p.body+affiliateBox(p))
  +'<div class="tipbox"><b>Enjoyed this guide?</b>Keep exploring: Goa has just joined Varanasi, Jaipur, Pachmarhi, Maheshwar and Sarafa Bazaar on the blog. Prices are estimates checked in December 2026; confirm fares and timings before you travel.</div>'
  +newsletter(p)
