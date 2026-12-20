@@ -163,6 +163,7 @@ a.tag{border:0;cursor:pointer;text-decoration:none}
 .news{background:var(--teal);color:#fff;border-radius:20px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
 .news h2{font-size:1.9rem}
 .news p{color:#d8eae3;margin:8px 0 0}
+.news p a{color:#ffc95e;font-weight:800;text-underline-offset:3px}
 .news form{display:flex;gap:10px;flex-wrap:wrap}
 .news input{flex:1;min-width:200px;border:0;border-radius:999px;padding:13px 20px;background:#fff;color:#17211d}
 .news .note{font-size:.85rem;color:#bcd6cc;width:100%}
@@ -1344,7 +1345,7 @@ function newsletter(post,top){
  var inner='<div class="news'+(post?' post-news':'')+(top?' post-news-top':'')+'"><div>'
  +'<p class="eyebrow">The Weekend Yatra Letter</p><h2>'
  +(top?'Get one budget trip plan every Friday':post?'Planning your next yatra after '+post.place+'?':'One budget trip plan, every Friday')+'</h2>'
- +'<p>'+(top?'A ready-to-use 2-day itinerary with exact costs in your inbox every Friday, timed for your weekend leave.':post?'Get one ready-to-use budget trip plan with exact costs in your inbox every Friday — the next weekend, sorted before you ask for leave.':'A ready-to-use 2-day itinerary with exact costs, timed for your weekend leave.')
+ +'<p>'+(top?'Join the free Friday letter — the free <a href="https://mybudgetyatra.in/50-budget-trips.pdf" target="_blank" rel="noopener">50 Budget Trips PDF</a> link is in every issue, along with one ready-to-use 2-day itinerary with exact costs, timed for your weekend leave.':post?'Get one ready-to-use budget trip plan with exact costs in your inbox every Friday — the next weekend, sorted before you ask for leave. The free <a href="https://mybudgetyatra.in/50-budget-trips.pdf" target="_blank" rel="noopener">50 Budget Trips PDF</a> link is in every issue.':'A ready-to-use 2-day itinerary with exact costs, timed for your weekend leave. The free <a href="https://mybudgetyatra.in/50-budget-trips.pdf" target="_blank" rel="noopener">50 Budget Trips PDF</a> link is in every issue.')
  +' Free, no spam, unsubscribe anytime.</p></div>'
  +'<form action="https://buttondown.com/api/emails/embed-subscribe/budgetyatraindia" method="post" target="_blank" aria-label="Subscribe to The Weekend Yatra Letter'+(top?' (top of post)':post?' (end of post)':'')+'">'
  +'<input type="email" name="email" required placeholder="Your email address" aria-label="Email address'+(top?' (top of post)':post?' (end of post)':'')+'" autocomplete="email">'
