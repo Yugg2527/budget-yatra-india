@@ -293,8 +293,20 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
 .calc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;margin-top:-8px;scroll-margin-top:96px}
 .calc-form{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end}
 .calc-field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.calc-field select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;font-weight:700}
-.calc-field select:focus-visible,.calc-swap:focus-visible,.pair-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.calc-field select,.calc-field input{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;font-weight:700}
+.calc-field input:disabled{opacity:.45}
+.calc-field select:focus-visible,.calc-field input:focus-visible,.calc-swap:focus-visible,.pair-btn:focus-visible,.preset-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.calc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.calc-hint{color:var(--muted);font-size:.86rem;margin:8px 0 0}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.preset-row span{font-size:.85rem;font-weight:700;color:var(--muted)}
+.preset-btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;min-height:36px}
+.preset-btn:hover{border-color:var(--teal2)}
+.cost-panel{background:var(--teal);color:#fff;border-radius:16px;padding:22px;margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cost-panel span{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#bcd6cc;display:block}
+.cost-panel b{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;display:block;margin:6px 0 4px;color:#ffc95e}
+.cost-panel p{color:#d8eae3;font-size:.9rem;margin:0}
+.cost-table td:nth-child(2),.cost-table th:nth-child(2){text-align:right;white-space:nowrap}
 .calc-swap{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--marigold-soft);color:var(--ink);font-size:1.25rem;font-weight:800;line-height:1}
 .calc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
 .calc-actions .btn{border:0;cursor:pointer}
@@ -322,8 +334,11 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
   .calc-form{grid-template-columns:1fr}
   .calc-swap{justify-self:center;transform:rotate(90deg)}
   .calc-stats{grid-template-columns:1fr}
+  .calc-grid{grid-template-columns:1fr 1fr}
+  .cost-panel{grid-template-columns:1fr}
   .calc-card{padding:22px}
 }
+@media(max-width:430px){.calc-grid{grid-template-columns:1fr}}
 /* related guides: exactly 3 cards, one crawlable link per card */
 .related .grid{grid-template-columns:repeat(3,1fr)}
 .related-link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
@@ -349,7 +364,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
       <a data-nav="state:Delhi" data-route="state:Delhi" href="/state/delhi/">Delhi</a>
       <a data-nav="state:Goa" data-route="state:Goa" href="/state/goa/">Goa</a>
       <a data-nav="cat:Weekend Trips" data-route="cat:Weekend Trips" href="/category/weekend-trips/">Weekend Trips</a>
-      <a data-nav="distance" data-route="distance" href="/distance-calculator/">Distance Calculator</a>
+      <a data-nav="distance" data-route="distance" href="/distance-calculator/">Distance &amp; Cost Calculator</a>
       <a data-nav="about" data-route="about" href="/about/">About</a>
     </nav>
   </div>
@@ -372,7 +387,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
       <li><a href="/blog/weekend-trips-from-ratlam/">Best Weekend Trips from Ratlam</a></li>
       <li><a href="/blog/irctc-train-booking-tips/">IRCTC Train Booking Tips</a></li>
       <li><a href="/states/">Browse budget trips by state</a></li>
-      <li><a href="/distance-calculator/">Distance Calculator India — road distance between cities</a></li>
+      <li><a href="/distance-calculator/">Distance &amp; Travel Cost Calculator India — road distance, fuel and toll cost between cities</a></li>
     </ul>
   </div>
 </main>
@@ -402,7 +417,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
       </div>
       <div>
         <h3>Start here</h3>
-        <a class="link" data-route="distance" href="/distance-calculator/">Distance calculator</a>
+        <a class="link" data-route="distance" href="/distance-calculator/">Distance &amp; travel cost calculator</a>
         <a class="link" data-route="post:goa" href="/blog/goa-3-day-budget-trip/">Goa 3 days under ₹8,500</a>
         <a class="link" data-route="post:varanasi" href="/blog/varanasi-2-day-budget-trip/">Varanasi 2-day budget trip</a>
         <a class="link" data-route="post:jaipur" href="/blog/delhi-to-jaipur-weekend-trip-under-6000/">Delhi to Jaipur under ₹6,000</a>
@@ -1350,13 +1365,13 @@ function updateSEO(route){
    {'@type':'CollectionPage','name':title,'description':desc,'url':SITE+routePath(route),'inLanguage':'en-IN'},
    crumbsLd([['Home','/'],[cname,routePath(route)]])]};
  }else if(route==='distance'){
-  title='Distance Calculator India — Road Distance Between Cities | Budget Yatra India';
-  desc='Calculate the distance between Indian cities: straight-line km, estimated road distance and drive time for Delhi–Jaipur, Mumbai–Goa, Indore–Ujjain and more, with Google Maps directions.';
+  title='Distance & Travel Cost Calculator India — Fuel & Toll Cost | Budget Yatra India';
+  desc='Calculate distance and travel cost between Indian cities: enter fuel price and mileage for fuel cost, add a toll estimate, and get one-way, round-trip and per-person totals.';
   image=SITE+'/assets/train.jpg';imageAlt='Indian train journey — plan road distances between cities with Budget Yatra India';
   imgW=845;imgH=440;imgType='image/jpeg';
   ld={'@context':'https://schema.org','@graph':[
    {'@type':'WebPage','name':title,'description':desc,'url':SITE+routePath(route),'inLanguage':'en-IN'},
-   {'@type':'WebApplication','name':'Budget Yatra India Distance Calculator','url':SITE+routePath(route),
+   {'@type':'WebApplication','name':'Budget Yatra India Distance & Travel Cost Calculator','url':SITE+routePath(route),
     'applicationCategory':'TravelApplication','operatingSystem':'Any','browserRequirements':'Requires JavaScript',
     'description':desc,'inLanguage':'en-IN',
     'offers':{'@type':'Offer','price':'0','priceCurrency':'INR'},
@@ -1364,8 +1379,10 @@ function updateSEO(route){
    {'@type':'FAQPage','mainEntity':[
     {'@type':'Question','name':'How far is Delhi from Jaipur by road?','acceptedAnswer':{'@type':'Answer','text':'Delhi to Jaipur is about 280 km by road (estimate), roughly 4.5–5.5 hours of driving depending on route, traffic and breaks. The straight-line distance is about 235 km.'}},
     {'@type':'Question','name':'How does this distance calculator estimate road distance?','acceptedAnswer':{'@type':'Answer','text':'It measures the straight-line (great-circle) distance between city coordinates, then estimates road distance with a winding factor — or a known approximate road distance for popular routes. Road figures are estimates; check Google Maps directions for the exact route before you travel.'}},
-    {'@type':'Question','name':'Is the drive time exact?','acceptedAnswer':{'@type':'Answer','text':'No. Drive time is an estimate based on typical average speeds for the distance. Traffic, ghats, tolls, weather and breaks can add hours, especially on hill and coastal routes.'}}]},
-   crumbsLd([['Home','/'],['Distance Calculator',routePath(route)]])]};
+    {'@type':'Question','name':'Is the drive time exact?','acceptedAnswer':{'@type':'Answer','text':'No. Drive time is an estimate based on typical average speeds for the distance. Traffic, ghats, tolls, weather and breaks can add hours, especially on hill and coastal routes.'}},
+    {'@type':'Question','name':'How is the travel cost calculated?','acceptedAnswer':{'@type':'Answer','text':'Fuel needed in litres equals road distance in km divided by your mileage in km per litre. Fuel cost equals litres multiplied by the fuel price you enter. Total travel cost equals fuel cost plus toll. For example, Delhi to Jaipur at about 280 km, 15 km per litre and ₹95 per litre needs about 18.7 litres costing about ₹1,773, plus toll.'}},
+    {'@type':'Question','name':'How accurate is the toll estimate?','acceptedAnswer':{'@type':'Answer','text':'It is a rough estimate only, based on a per-km range for tolled highways. Expressways usually cost more and many state highways have no toll at all. If you know your route toll, enter it yourself, or check the toll amount shown in Google Maps directions before you travel.'}}]},
+   crumbsLd([['Home','/'],['Distance & Travel Cost Calculator',routePath(route)]])]};
  }else if(route!=='home'){
   var pages={states:['All States — State-wise Budget Travel Guides | Budget Yatra India','Budget travel plans for all 28 states and 8 Union Territories of India, organised state by state with itemised cost tables. Goa, Madhya Pradesh, Uttar Pradesh, Rajasthan and Delhi guides live.'],
    about:['About Budget Yatra India','Budget Yatra India helps Indian travellers plan trips with honest, exact costs — state-wise guides, train tips and weekend itineraries for salaried travellers.'],
@@ -1813,6 +1830,7 @@ function fmtTimeRange(t){
  var lo=Math.round(t[0]*10)/10,hi=Math.round(t[1]*10)/10;
  return (lo%1===0?lo.toFixed(0):lo.toFixed(1))+'–'+(hi%1===0?hi.toFixed(0):hi.toFixed(1))+' hours';
 }
+function fmtINR(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
 function cityOptions(selected){
  return CITY_GROUPS.map(function(g){
   return '<optgroup label="'+g.label+'">'+g.cities.map(function(c){
@@ -1823,22 +1841,37 @@ function cityOptions(selected){
 function distancePage(){
  var cityCount=Object.keys(CITIES).length;
  app.innerHTML='<div class="calc-hero"><div class="wrap">'
- +'<nav class="crumbs" aria-label="Breadcrumb">'+link('home','Home')+'<span>›</span><span>Distance calculator</span></nav>'
+ +'<nav class="crumbs" aria-label="Breadcrumb">'+link('home','Home')+'<span>›</span><span>Distance &amp; travel cost calculator</span></nav>'
  +'<p class="eyebrow">Free trip-planning tool</p>'
- +'<h1>Distance calculator for Indian cities</h1>'
- +'<p>How far is Jaipur from Delhi, Goa from Mumbai, or Ujjain from Indore? Pick two places to get the straight-line distance, an estimated road distance and drive time — then open the exact route in Google Maps.</p>'
+ +'<h1>Distance &amp; travel cost calculator for Indian cities</h1>'
+ +'<p>How far is Jaipur from Delhi, Goa from Mumbai, or Ujjain from Indore — and what will the drive cost? Pick two places, enter your fuel price and mileage, add a toll estimate, and get the one-way, round-trip and per-person cost.</p>'
  +'<div class="stats"><div><b>'+cityCount+'</b><span>cities &amp; guide destinations</span></div>'
- +'<div><b>'+POPULAR_PAIRS.length+'</b><span>popular routes below</span></div>'
+ +'<div><b>Fuel + toll</b><span>cost estimate included</span></div>'
  +'<div><b>Free</b><span>no sign-up, works instantly</span></div></div>'
  +'</div></div>'
  +'<section><div class="wrap"><div class="calc-card" id="calculator">'
- +'<form class="calc-form" id="calc-form">'
+ +'<form id="calc-form">'
+ +'<div class="calc-form">'
  +'<div class="calc-field"><label for="calc-from">From</label><select id="calc-from" name="from">'+cityOptions('Delhi')+'</select></div>'
  +'<button class="calc-swap" type="button" id="calc-swap" aria-label="Swap start and destination" title="Swap">⇄</button>'
  +'<div class="calc-field"><label for="calc-to">To</label><select id="calc-to" name="to">'+cityOptions('Jaipur')+'</select></div>'
+ +'</div>'
+ +'<div class="calc-grid">'
+ +'<div class="calc-field"><label for="calc-distance">Road distance (km, one-way)</label><input id="calc-distance" name="distance" type="number" min="1" step="1" inputmode="decimal" value="280"><p class="calc-hint">Filled automatically from the cities above — edit it if you know your exact route distance.</p></div>'
+ +'<div class="calc-field"><label for="calc-fuel-price">Fuel price (₹ per litre)</label><input id="calc-fuel-price" name="fuel-price" type="number" min="1" step="0.01" inputmode="decimal" value="95"><p class="calc-hint">Enter the price at your pump — ₹95 is only a starting example.</p></div>'
+ +'<div class="calc-field"><label for="calc-mileage">Mileage (km per litre)</label><input id="calc-mileage" name="mileage" type="number" min="1" step="0.1" inputmode="decimal" value="15"><p class="calc-hint">Your real highway mileage, not the brochure figure.</p></div>'
+ +'<div class="calc-field"><label for="calc-toll-mode">Toll</label><select id="calc-toll-mode" name="toll-mode"><option value="estimate" selected>Estimate it for me</option><option value="known">I know the toll</option><option value="none">No toll on my route</option></select><p class="calc-hint">Estimate is rough — expressways cost more, many state highways are toll-free.</p></div>'
+ +'<div class="calc-field"><label for="calc-toll-amount">Toll amount (₹, one-way)</label><input id="calc-toll-amount" name="toll-amount" type="number" min="0" step="1" inputmode="decimal" value="0" disabled><p class="calc-hint">Used only when you choose “I know the toll”.</p></div>'
+ +'<div class="calc-field"><label for="calc-people">People sharing the cost</label><input id="calc-people" name="people" type="number" min="1" max="20" step="1" inputmode="numeric" value="2"><p class="calc-hint">For the per-person split.</p></div>'
+ +'</div>'
+ +'<div class="preset-row"><span>Mileage presets:</span>'
+ +'<button class="preset-btn" type="button" data-mileage="45">Bike / scooter · 45</button>'
+ +'<button class="preset-btn" type="button" data-mileage="18">Hatchback · 18</button>'
+ +'<button class="preset-btn" type="button" data-mileage="15">Sedan · 15</button>'
+ +'<button class="preset-btn" type="button" data-mileage="12">SUV · 12</button></div>'
  +'</form>'
- +'<div class="calc-actions"><button class="btn" type="button" id="calc-go">Calculate distance</button>'
- +'<span class="calc-note" style="margin:0">Road distance and drive time are estimates — always confirm the exact route before you travel.</span></div>'
+ +'<div class="calc-actions"><button class="btn" type="button" id="calc-go">Calculate distance &amp; cost</button>'
+ +'<span class="calc-note" style="margin:0">Results update as you type. Distance, drive time and toll are estimates — confirm the exact route before you travel.</span></div>'
  +'<div class="calc-result" id="calc-result" aria-live="polite"></div>'
  +'</div></div></section>'
  +'<section><div class="wrap"><div class="sec-head"><div>'
@@ -1851,18 +1884,22 @@ function distancePage(){
      +'<b>'+pr[0]+' → '+pr[1]+'</b><span>Estimated road distance <em>≈ '+road.km+' km</em></span></button>';
    }).join('')+'</div></div></section>'
  +'<section><div class="wrap"><div class="calc-copy">'
- +'<p class="eyebrow">How the estimate works</p><h2>Straight line first, road second</h2>'
- +'<p>The calculator stores the latitude and longitude of each city and measures the <strong>straight-line (great-circle) distance</strong> between them — the distance as the crow flies. Roads are never that direct, so the <strong>estimated road distance</strong> applies a winding factor to that figure, or uses a known approximate road distance for popular routes such as Delhi–Jaipur (about 280 km). Drive time assumes typical average speeds for the distance and does not include traffic, toll queues, ghat sections or breaks.</p>'
- +'<p>That makes this a planning tool, not a navigation tool: use it to decide whether a trip fits a weekend and roughly what the drive will cost in time, then open Google Maps directions from the result for the exact route, live traffic and tolls. For train-first budget plans, pair it with our '+link('post:irctc','IRCTC train booking tips')+' and the state guides.</p>'
+ +'<p class="eyebrow">How the estimate works</p><h2>Distance first, then fuel and toll</h2>'
+ +'<p>The calculator stores the latitude and longitude of each city and measures the <strong>straight-line (great-circle) distance</strong> between them — the distance as the crow flies. Roads are never that direct, so the <strong>estimated road distance</strong> applies a winding factor to that figure, or uses a known approximate road distance for popular routes such as Delhi–Jaipur (about 280 km). Drive time assumes typical average speeds for the distance and does not include traffic, toll queues, ghat sections or breaks. If you know your exact route distance from Google Maps, type it over the automatic figure.</p>'
+ +'<p><strong>Fuel cost</strong> is simple maths with your numbers: litres needed = road km ÷ mileage (km per litre), and fuel cost = litres × your fuel price. <strong>Toll</strong> is either the amount you enter, zero if your route is toll-free, or a rough per-km estimate for tolled highways — expressways usually cost more per km and many state highways have no toll at all, so treat the estimate as a range, not a bill. Total = fuel + toll, shown one-way, round trip and split per person.</p>'
+ +'<p>That makes this a planning tool, not a navigation tool: use it to decide whether a trip fits a weekend and what the drive will cost, then open Google Maps directions from the result for the exact route, live traffic and the toll amount Maps shows for that route. For train-first budget plans, pair it with our '+link('post:irctc','IRCTC train booking tips')+' and the state guides.</p>'
  +'</div>'
  +'<div class="promise" style="margin-top:26px">'
  +'<div><h3>1. Pick two places</h3><p>Major Indian cities plus every Budget Yatra guide destination — Mandu, Maheshwar, Omkareshwar, Pachmarhi, Ratlam and more.</p></div>'
- +'<div><h3>2. Read the estimate</h3><p>Straight-line km, estimated road km and an estimated drive-time range, labelled as estimates throughout.</p></div>'
- +'<div><h3>3. Confirm on Maps</h3><p>One tap opens Google Maps directions for the exact route before you book a cab, bus or train.</p></div>'
+ +'<div><h3>2. Enter fuel, mileage &amp; toll</h3><p>Your pump price and real mileage, plus a toll estimate or your known toll — results update as you type.</p></div>'
+ +'<div><h3>3. Read the total, confirm on Maps</h3><p>One-way, round-trip and per-person cost, then one tap to Google Maps for the exact route and tolls.</p></div>'
  +'</div></div></section>'
  +'<section><div class="wrap"><div class="calc-copy">'
- +'<p class="eyebrow">Questions</p><h2>Distance calculator FAQs</h2>'
- +'<details open><summary>How far is Delhi from Jaipur by road?</summary><p>About <strong>280 km by road (estimate)</strong>, roughly 4.5–5.5 hours of driving depending on route, traffic and breaks. The straight-line distance is about 235 km. Our '+link('post:jaipur','Delhi to Jaipur weekend guide')+' covers the train version with exact costs.</p></details>'
+ +'<p class="eyebrow">Questions</p><h2>Distance &amp; travel cost FAQs</h2>'
+ +'<details open><summary>How much does it cost to drive from Delhi to Jaipur?</summary><p>At about <strong>280 km by road (estimate)</strong>, a car giving 15 km per litre needs about 18.7 litres one-way. At ₹95 per litre that is about <strong>₹1,773 in fuel</strong>, plus toll — roughly ₹2,160 one-way and ₹4,330 round trip with our toll estimate, or about ₹1,080 per person one-way split between two. Enter your own fuel price, mileage and toll above for your car. Our '+link('post:jaipur','Delhi to Jaipur weekend guide')+' covers the train version with exact costs.</p></details>'
+ +'<details><summary>How is the fuel cost calculated?</summary><p>Litres needed = road distance (km) ÷ mileage (km per litre). Fuel cost = litres × the fuel price you enter. Total travel cost = fuel cost + toll. Use your real highway mileage — city mileage and brochure figures will skew the result.</p></details>'
+ +'<details><summary>How accurate is the toll estimate?</summary><p>It is a rough planning range based on a per-km rate for tolled highways, not your actual FASTag bill. Expressways (like Mumbai–Pune) cost more per km, many state highways have no toll, and return-journey tolls can differ. If you know your route toll, choose “I know the toll” and enter it; otherwise check the toll amount shown in Google Maps directions before you leave.</p></details>'
+ +'<details><summary>How far is Delhi from Jaipur by road?</summary><p>About <strong>280 km by road (estimate)</strong>, roughly 4.5–5.5 hours of driving depending on route, traffic and breaks. The straight-line distance is about 235 km.</p></details>'
  +'<details><summary>Why is the road distance longer than the straight-line distance?</summary><p>Roads bend around rivers, hills, towns and land boundaries, and highways rarely run point to point. The gap is small on expressway routes and large in the hills — which is why road figures here are estimates with a range where no known route figure exists.</p></details>'
  +'<details><summary>Is the drive time exact?</summary><p>No — it is an estimate from typical average speeds. City traffic at either end, ghats, tolls, weather and meal breaks can add hours, especially on routes like Mumbai–Goa or Delhi–Manali. Check Google Maps on the day for live conditions.</p></details>'
  +'<details><summary>Should I drive or take the train?</summary><p>For most budget trips under about 600 km with a direct train, the train wins on cost and lets you sleep. Driving makes sense for groups splitting fuel and tolls, or destinations without a station — Mandu and Maheshwar from Indore are the classic examples in our guides.</p></details>'
@@ -1878,16 +1915,55 @@ function distancePage(){
  +'</aside></div></section>'
  +newsletter();
  var fromSel=document.getElementById('calc-from'),toSel=document.getElementById('calc-to'),
+     distEl=document.getElementById('calc-distance'),
+     fuelPriceEl=document.getElementById('calc-fuel-price'),
+     mileageEl=document.getElementById('calc-mileage'),
+     tollModeEl=document.getElementById('calc-toll-mode'),
+     tollAmountEl=document.getElementById('calc-toll-amount'),
+     peopleEl=document.getElementById('calc-people'),
      result=document.getElementById('calc-result');
+ function syncDistance(){
+  var a=CITIES[fromSel.value],b=CITIES[toSel.value];
+  if(a&&b&&a.name!==b.name)distEl.value=estimateRoad(a,b,haversineKm(a,b)).km;
+ }
  function calculate(){
   var a=CITIES[fromSel.value],b=CITIES[toSel.value];
   if(!a||!b)return;
   if(a.name===b.name){
    result.innerHTML='<h2>Pick two different places</h2><p class="calc-note">'
-    +a.name+' to '+a.name+' is 0 km — choose a different destination to see the distance, estimated road distance and drive time.</p>';
+    +a.name+' to '+a.name+' is 0 km — choose a different destination to see the distance and travel cost.</p>';
    return;
   }
-  var straight=haversineKm(a,b),road=estimateRoad(a,b,straight),time=driveTimeRange(road.km);
+  var straight=haversineKm(a,b),road=estimateRoad(a,b,straight);
+  var km=parseFloat(distEl.value),fuelPrice=parseFloat(fuelPriceEl.value),
+      mileage=parseFloat(mileageEl.value),people=Math.floor(parseFloat(peopleEl.value)),
+      tollEntered=parseFloat(tollAmountEl.value);
+  if(!(km>0)||!(fuelPrice>0)||!(mileage>0)||!(people>=1)
+     ||(tollModeEl.value==='known'&&!(tollEntered>=0))){
+   result.innerHTML='<h2>Check your numbers</h2><p class="calc-note">Road distance, fuel price and mileage must be above zero, people sharing at least 1'
+    +(tollModeEl.value==='known'?', and the toll amount zero or more':'')
+    +' — then your '+a.name+' to '+b.name+' travel cost will appear here.</p>';
+   return;
+  }
+  var time=driveTimeRange(km);
+  var litres=km/mileage,fuelCost=litres*fuelPrice;
+  /* Rough toll estimate for tolled highways: mid rate for the total,
+     with an honest low–high range. Expressways cost more per km;
+     many state highways have no toll at all. */
+  var toll=0,tollLow=0,tollHigh=0,tollLabel='';
+  if(tollModeEl.value==='estimate'){
+   toll=Math.round(km*1.4/10)*10;
+   tollLow=Math.round(km*0.8/10)*10;
+   tollHigh=Math.round(km*2.2/10)*10;
+   tollLabel='Rough estimate — likely between '+fmtINR(tollLow)+' and '+fmtINR(tollHigh)
+    +' one-way depending on route. Expressways cost more; toll-free routes cost ₹0.';
+  }else if(tollModeEl.value==='known'){
+   toll=tollEntered;
+   tollLabel='Your entered toll, one-way. Return toll can differ.';
+  }else{
+   tollLabel='No toll, as selected.';
+  }
+  var total=fuelCost+toll;
   var maps='https://www.google.com/maps/dir/?api=1&amp;origin='
    +encodeURIComponent(a.name+', '+a.state)+'&amp;destination='
    +encodeURIComponent(b.name+', '+b.state)+'&amp;travelmode=driving';
@@ -1896,37 +1972,72 @@ function distancePage(){
    if(c.guide&&!seen[c.guide]){seen[c.guide]=1;
     guideLinks+=link(c.guide,'Read: '+c.guideLabel+' →','btn ghost');}
   });
-  result.innerHTML='<h2>'+a.name+' to '+b.name+' distance</h2>'
+  result.innerHTML='<h2>'+a.name+' to '+b.name+': distance &amp; travel cost</h2>'
    +'<div class="calc-stats">'
-   +'<div class="calc-stat"><span>Straight-line distance</span><b>'+Math.round(straight)+' km</b>'
-   +'<p>City centre to city centre, as the crow flies.</p></div>'
-   +'<div class="calc-stat"><span>Estimated road distance</span><b>≈ '+road.km+' km</b>'
-   +'<p>'+(road.known?'Estimate for this popular route. Confirm the exact route on Google Maps.'
-      :'Estimate — likely between '+road.low+' and '+road.high+' km depending on the route.')
+   +'<div class="calc-stat"><span>Road distance (one-way)</span><b>≈ '+Math.round(km)+' km</b>'
+   +'<p>'+(Math.round(km)===road.km
+      ?(road.known?'Estimate for this popular route. Straight-line distance is '+Math.round(straight)+' km.'
+        :'Estimate — likely between '+road.low+' and '+road.high+' km by road. Straight-line is '+Math.round(straight)+' km.')
+      :'Your entered distance. Our estimate for these cities is ≈ '+road.km+' km; straight-line is '+Math.round(straight)+' km.')
    +'</p></div>'
    +'<div class="calc-stat"><span>Estimated drive time</span><b>'+fmtTimeRange(time)+'</b>'
-   +'<p>Estimate at typical average speeds, before traffic, tolls and breaks.'
-   +(road.km>350?' Plan a break or an overnight halt.':'')+'</p></div>'
+   +'<p>One-way estimate at typical average speeds, before traffic, tolls and breaks.'
+   +(km>350?' Plan a break or an overnight halt.':'')+'</p></div>'
+   +'<div class="calc-stat"><span>Fuel needed</span><b>'+litres.toFixed(1)+' litres</b>'
+   +'<p>One-way at '+mileage+' km per litre. Round trip ≈ '+(litres*2).toFixed(1)+' litres.</p></div>'
    +'</div>'
+   +'<div class="cost-panel">'
+   +'<div><span>Total cost · one-way</span><b>'+fmtINR(total)+'</b>'
+   +'<p>Fuel '+fmtINR(fuelCost)+' + toll '+fmtINR(toll)+'</p></div>'
+   +'<div><span>Total cost · round trip</span><b>'+fmtINR(total*2)+'</b>'
+   +'<p>Fuel '+fmtINR(fuelCost*2)+' + toll '+fmtINR(toll*2)+'</p></div>'
+   +'<div><span>Per person · round trip</span><b>'+fmtINR(total*2/people)+'</b>'
+   +'<p>Split between '+people+(people===1?' person':' people')+'. One-way per person: '+fmtINR(total/people)+'.</p></div>'
+   +'</div>'
+   +'<table class="cost-table"><tr><th>Cost breakdown</th><th>One-way</th><th>Round trip</th></tr>'
+   +'<tr><td>Fuel — '+litres.toFixed(1)+' litres × ₹'+fuelPrice+' per litre</td><td>'+fmtINR(fuelCost)+'</td><td>'+fmtINR(fuelCost*2)+'</td></tr>'
+   +'<tr><td>Toll</td><td>'+fmtINR(toll)+'</td><td>'+fmtINR(toll*2)+'</td></tr>'
+   +'<tr class="total"><td>Total travel cost</td><td>'+fmtINR(total)+'</td><td>'+fmtINR(total*2)+'</td></tr>'
+   +'<tr><td>Per person ('+people+' sharing)</td><td>'+fmtINR(total/people)+'</td><td>'+fmtINR(total*2/people)+'</td></tr>'
+   +'</table>'
+   +'<p class="calc-note"><strong>Toll:</strong> '+tollLabel+' Check the toll amount in Google Maps directions for your exact route before you leave.</p>'
    +'<div class="calc-links"><a class="btn" href="'+maps+'" target="_blank" rel="noopener">Open Google Maps directions ↗</a>'
    +guideLinks+'</div>'
-   +'<p class="calc-note">Estimates checked against known routes in December 2026 — for example Delhi–Jaipur at about 280 km by road. Your exact start and end points within each city will shift the real distance.</p>';
+   +'<p class="calc-note">Distance estimates checked against known routes in December 2026 — for example Delhi–Jaipur at about 280 km by road. Your exact start and end points within each city, traffic, AC use and driving style will shift the real distance, mileage and cost. Food, stay and parking are not included.</p>';
   fixAnchors();
  }
  document.getElementById('calc-go').addEventListener('click',calculate);
- fromSel.addEventListener('change',calculate);
- toSel.addEventListener('change',calculate);
+ document.getElementById('calc-form').addEventListener('submit',function(e){
+  e.preventDefault();calculate();
+ });
+ fromSel.addEventListener('change',function(){syncDistance();calculate()});
+ toSel.addEventListener('change',function(){syncDistance();calculate()});
+ [distEl,fuelPriceEl,mileageEl,tollAmountEl,peopleEl].forEach(function(el){
+  el.addEventListener('input',calculate);
+ });
+ tollModeEl.addEventListener('change',function(){
+  tollAmountEl.disabled=tollModeEl.value!=='known';
+  if(tollModeEl.value==='known')tollAmountEl.focus();
+  calculate();
+ });
+ document.querySelectorAll('.preset-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   mileageEl.value=btn.getAttribute('data-mileage');calculate();
+  });
+ });
  document.getElementById('calc-swap').addEventListener('click',function(){
-  var t=fromSel.value;fromSel.value=toSel.value;toSel.value=t;calculate();
+  var t=fromSel.value;fromSel.value=toSel.value;toSel.value=t;
+  syncDistance();calculate();
  });
  document.querySelectorAll('.pair-btn').forEach(function(btn){
   btn.addEventListener('click',function(){
    fromSel.value=btn.getAttribute('data-from');
    toSel.value=btn.getAttribute('data-to');
-   calculate();
+   syncDistance();calculate();
    document.getElementById('calculator').scrollIntoView({behavior:'smooth',block:'start'});
   });
  });
+ syncDistance();
  calculate();
 }
 function about(){
