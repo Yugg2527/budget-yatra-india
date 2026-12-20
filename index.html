@@ -12,7 +12,7 @@
 /* Pretty URLs (/blog/<slug>/, /state/<slug>/ ...) are served the same index.html
    on mybudgetyatra.in; resolve assets/ from the domain root on those paths. */
 (function(){var p=location.pathname;
- if(/^\/(blog|state|category|states|about|privacy-policy|terms-of-use|contact|affiliate-ads-disclosure)(\/|$)/.test(p)){
+ if(/^\/(blog|state|category|states|about|privacy-policy|terms-of-use|contact|affiliate-ads-disclosure|distance-calculator)(\/|$)/.test(p)){
   var b=document.createElement('base');b.href='/';document.head.appendChild(b);}})();
 </script>
 <title>Budget Yatra India — Budget Trips Across India with Exact Costs</title>
@@ -60,7 +60,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",sy
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 img{max-width:100%;display:block}
 a{color:var(--teal2)}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{min-height:40px;cursor:pointer}
 .wrap{max-width:1440px;margin:0 auto;padding:0 clamp(20px,3vw,44px)}
 h1,h2,h3{font-family:"Newsreader",Georgia,serif;line-height:1.15;margin:0}
@@ -284,6 +284,46 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
   .state-grid{grid-template-columns:repeat(5,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* distance calculator */
+.calc-hero{background:var(--teal);color:#fff;padding:36px 0 40px}
+.calc-hero h1{font-size:clamp(2rem,5vw,3.2rem);margin:10px 0}
+.calc-hero p{color:#d8eae3;max-width:44rem;margin:0}
+.calc-hero .eyebrow{color:#ffc95e}
+.calc-hero .crumbs{color:#bcd6cc}
+.calc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:28px;margin-top:-8px;scroll-margin-top:96px}
+.calc-form{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:end}
+.calc-field label{display:block;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.calc-field select{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:12px 14px;font-weight:700}
+.calc-field select:focus-visible,.calc-swap:focus-visible,.pair-btn:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.calc-swap{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--marigold-soft);color:var(--ink);font-size:1.25rem;font-weight:800;line-height:1}
+.calc-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.calc-actions .btn{border:0;cursor:pointer}
+.calc-note{color:var(--muted);font-size:.9rem;margin:14px 0 0}
+.calc-result{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.calc-result h2{font-size:clamp(1.5rem,3.4vw,2rem);margin-bottom:16px}
+.calc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.calc-stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.calc-stat span{font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block}
+.calc-stat b{font-family:"Newsreader",Georgia,serif;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;display:block;margin:6px 0 4px;color:var(--teal2)}
+.calc-stat p{color:var(--muted);font-size:.9rem;margin:0}
+.calc-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.calc-links .btn.ghost{color:var(--ink);border-color:var(--line)}
+.pair-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.pair-btn{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;color:var(--ink);box-shadow:var(--shadow)}
+.pair-btn:hover{border-color:var(--teal2)}
+.pair-btn b{display:block;font-family:"Newsreader",Georgia,serif;font-size:1.18rem;line-height:1.25}
+.pair-btn span{color:var(--muted);font-size:.9rem}
+.pair-btn em{font-style:normal;font-weight:800;color:var(--marigold)}
+.calc-copy{max-width:860px}
+.calc-copy h2{font-size:1.65rem;margin:8px 0 10px}
+.calc-copy p{color:var(--muted)}
+@media(max-width:700px){
+  .calc-card{scroll-margin-top:280px}
+  .calc-form{grid-template-columns:1fr}
+  .calc-swap{justify-self:center;transform:rotate(90deg)}
+  .calc-stats{grid-template-columns:1fr}
+  .calc-card{padding:22px}
+}
 /* related guides: exactly 3 cards, one crawlable link per card */
 .related .grid{grid-template-columns:repeat(3,1fr)}
 .related-link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
@@ -309,6 +349,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
       <a data-nav="state:Delhi" data-route="state:Delhi" href="/state/delhi/">Delhi</a>
       <a data-nav="state:Goa" data-route="state:Goa" href="/state/goa/">Goa</a>
       <a data-nav="cat:Weekend Trips" data-route="cat:Weekend Trips" href="/category/weekend-trips/">Weekend Trips</a>
+      <a data-nav="distance" data-route="distance" href="/distance-calculator/">Distance Calculator</a>
       <a data-nav="about" data-route="about" href="/about/">About</a>
     </nav>
   </div>
@@ -331,6 +372,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
       <li><a href="/blog/weekend-trips-from-ratlam/">Best Weekend Trips from Ratlam</a></li>
       <li><a href="/blog/irctc-train-booking-tips/">IRCTC Train Booking Tips</a></li>
       <li><a href="/states/">Browse budget trips by state</a></li>
+      <li><a href="/distance-calculator/">Distance Calculator India — road distance between cities</a></li>
     </ul>
   </div>
 </main>
@@ -360,6 +402,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
       </div>
       <div>
         <h3>Start here</h3>
+        <a class="link" data-route="distance" href="/distance-calculator/">Distance calculator</a>
         <a class="link" data-route="post:goa" href="/blog/goa-3-day-budget-trip/">Goa 3 days under ₹8,500</a>
         <a class="link" data-route="post:varanasi" href="/blog/varanasi-2-day-budget-trip/">Varanasi 2-day budget trip</a>
         <a class="link" data-route="post:jaipur" href="/blog/delhi-to-jaipur-weekend-trip-under-6000/">Delhi to Jaipur under ₹6,000</a>
@@ -385,7 +428,7 @@ footer a.link{background:none;border:0;color:var(--teal2);font-weight:700;paddin
         <a data-route="contact" href="/contact/">Contact</a>
         <a data-route="disclosure" href="/affiliate-ads-disclosure/">Affiliate &amp; Ads Disclosure</a>
         <a data-route="about" href="/about/">About</a>
-        <a href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHVybHNldCB4bWxucz0iaHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MS4wPC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlcy88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlL21hZGh5YS1wcmFkZXNoLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vc3RhdGUvdXR0YXItcHJhZGVzaC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlL3JhamFzdGhhbi88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlL2RlbGhpLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vc3RhdGUvZ29hLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vc3RhdGUvYWxsLWluZGlhLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vY2F0ZWdvcnkvd2Vla2VuZC10cmlwcy88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC43PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NhdGVnb3J5L3RyYWluLXRyYXZlbC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC43PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NhdGVnb3J5L3NwaXJpdHVhbC1pbmRpYS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC43PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NhdGVnb3J5L2J1ZGdldC10aXBzLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjc8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9iZXN0LXRyYXZlbC1nZWFyLXRyYWluLWpvdXJuZXlzLXVuZGVyLTk5OS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTIwPC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL2dvYS0zLWRheS1idWRnZXQtdHJpcC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL3ZhcmFuYXNpLTItZGF5LWJ1ZGdldC10cmlwLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTc8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Jsb2cvZGVsaGktdG8tamFpcHVyLXdlZWtlbmQtdHJpcC11bmRlci02MDAwLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTc8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Jsb2cvcGFjaG1hcmhpLTMtZGF5LWJ1ZGdldC1pdGluZXJhcnkvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9pbmRvcmUtc2FyYWZhLWJhemFhci1zdHJlZXQtZm9vZC13YWxrLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTc8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Jsb2cvbWFoZXNod2FyLTEtZGF5LXRyaXAtZ3VpZGUvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9yYXRsYW0tdG8tdWpqYWluLW1haGFrYWwtdHJpcC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE3PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL21hbmR1LTItZGF5LXRyaXAtZnJvbS1pbmRvcmUvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9vbWthcmVzaHdhci1qeW90aXJsaW5nYS1ndWlkZS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE3PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL3dlZWtlbmQtdHJpcHMtZnJvbS1yYXRsYW0vPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9pcmN0Yy10cmFpbi1ib29raW5nLXRpcHMvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYWJvdXQvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xODwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjY8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vY29udGFjdC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuNTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9wcml2YWN5LXBvbGljeS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPnllYXJseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC4zPC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3Rlcm1zLW9mLXVzZS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPnllYXJseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC4zPC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2FmZmlsaWF0ZS1hZHMtZGlzY2xvc3VyZS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPnllYXJseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC4zPC9wcmlvcml0eT48L3VybD4KPC91cmxzZXQ+Cg==" target="_blank" rel="noopener">Sitemap</a>
+        <a href="data:application/octet-stream;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHVybHNldCB4bWxucz0iaHR0cDovL3d3dy5zaXRlbWFwcy5vcmcvc2NoZW1hcy9zaXRlbWFwLzAuOSI+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MS4wPC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlcy88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlL21hZGh5YS1wcmFkZXNoLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vc3RhdGUvdXR0YXItcHJhZGVzaC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlL3JhamFzdGhhbi88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL3N0YXRlL2RlbGhpLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vc3RhdGUvZ29hLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vc3RhdGUvYWxsLWluZGlhLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjg8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vY2F0ZWdvcnkvd2Vla2VuZC10cmlwcy88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC43PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NhdGVnb3J5L3RyYWluLXRyYXZlbC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC43PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NhdGVnb3J5L3NwaXJpdHVhbC1pbmRpYS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC43PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NhdGVnb3J5L2J1ZGdldC10aXBzLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+d2Vla2x5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjc8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9iZXN0LXRyYXZlbC1nZWFyLXRyYWluLWpvdXJuZXlzLXVuZGVyLTk5OS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTIwPC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL2dvYS0zLWRheS1idWRnZXQtdHJpcC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE4PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL3ZhcmFuYXNpLTItZGF5LWJ1ZGdldC10cmlwLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTc8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Jsb2cvZGVsaGktdG8tamFpcHVyLXdlZWtlbmQtdHJpcC11bmRlci02MDAwLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTc8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Jsb2cvcGFjaG1hcmhpLTMtZGF5LWJ1ZGdldC1pdGluZXJhcnkvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9pbmRvcmUtc2FyYWZhLWJhemFhci1zdHJlZXQtZm9vZC13YWxrLzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTc8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC45PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Jsb2cvbWFoZXNod2FyLTEtZGF5LXRyaXAtZ3VpZGUvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9yYXRsYW0tdG8tdWpqYWluLW1haGFrYWwtdHJpcC88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE3PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL21hbmR1LTItZGF5LXRyaXAtZnJvbS1pbmRvcmUvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9vbWthcmVzaHdhci1qeW90aXJsaW5nYS1ndWlkZS88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTE3PC9sYXN0bW9kPjxjaGFuZ2VmcmVxPm1vbnRobHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuOTwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9ibG9nL3dlZWtlbmQtdHJpcHMtZnJvbS1yYXRsYW0vPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vYmxvZy9pcmN0Yy10cmFpbi1ib29raW5nLXRpcHMvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xNzwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjk8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vZGlzdGFuY2UtY2FsY3VsYXRvci88L2xvYz48bGFzdG1vZD4yMDI2LTEyLTIxPC9sYXN0bW9kPjxjaGFuZ2VmcmVxPndlZWtseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC44PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2Fib3V0LzwvbG9jPjxsYXN0bW9kPjIwMjYtMTItMTg8L2xhc3Rtb2Q+PGNoYW5nZWZyZXE+bW9udGhseTwvY2hhbmdlZnJlcT48cHJpb3JpdHk+MC42PC9wcmlvcml0eT48L3VybD4KICA8dXJsPjxsb2M+aHR0cHM6Ly9teWJ1ZGdldHlhdHJhLmluL2NvbnRhY3QvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xODwvbGFzdG1vZD48Y2hhbmdlZnJlcT5tb250aGx5PC9jaGFuZ2VmcmVxPjxwcmlvcml0eT4wLjU8L3ByaW9yaXR5PjwvdXJsPgogIDx1cmw+PGxvYz5odHRwczovL215YnVkZ2V0eWF0cmEuaW4vcHJpdmFjeS1wb2xpY3kvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xODwvbGFzdG1vZD48Y2hhbmdlZnJlcT55ZWFybHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuMzwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi90ZXJtcy1vZi11c2UvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xODwvbGFzdG1vZD48Y2hhbmdlZnJlcT55ZWFybHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuMzwvcHJpb3JpdHk+PC91cmw+CiAgPHVybD48bG9jPmh0dHBzOi8vbXlidWRnZXR5YXRyYS5pbi9hZmZpbGlhdGUtYWRzLWRpc2Nsb3N1cmUvPC9sb2M+PGxhc3Rtb2Q+MjAyNi0xMi0xODwvbGFzdG1vZD48Y2hhbmdlZnJlcT55ZWFybHk8L2NoYW5nZWZyZXE+PHByaW9yaXR5PjAuMzwvcHJpb3JpdHk+PC91cmw+CjwvdXJsc2V0Pgo=" target="_blank" rel="noopener">Sitemap</a>
       </nav>
       <p>© 2026 Budget Yatra India. Made for weekend travellers.</p>
     </div>
@@ -1190,7 +1233,8 @@ var POST_SLUGS={'train-gear':'best-travel-gear-train-journeys-under-999',goa:'go
  mandu:'mandu-2-day-trip-from-indore',omkareshwar:'omkareshwar-jyotirlinga-guide',
  'weekend-ratlam':'weekend-trips-from-ratlam',irctc:'irctc-train-booking-tips'};
 var PAGE_PATHS={home:'/',states:'/states/',about:'/about/',privacy:'/privacy-policy/',
- terms:'/terms-of-use/',contact:'/contact/',disclosure:'/affiliate-ads-disclosure/'};
+ terms:'/terms-of-use/',contact:'/contact/',disclosure:'/affiliate-ads-disclosure/',
+ distance:'/distance-calculator/'};
 function slugify(t){return t.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
 function postSlug(p){return POST_SLUGS[p.id]||p.id}
 function postBySlug(slug){return POSTS.filter(function(x){return postSlug(x)===slug||x.id===slug})[0]}
@@ -1250,7 +1294,7 @@ function fixAnchors(){
   var r=a.getAttribute('data-route');
   a.setAttribute('href',isLiveHost()?routePath(r):routeQuery(r));
  });
- document.querySelectorAll('a[href^="/blog/"],a[href^="/state/"],a[href^="/category/"],a[href="/states/"],a[href="/about/"],a[href="/privacy-policy/"],a[href="/terms-of-use/"],a[href="/contact/"],a[href="/affiliate-ads-disclosure/"]').forEach(function(a){
+ document.querySelectorAll('a[href^="/blog/"],a[href^="/state/"],a[href^="/category/"],a[href="/states/"],a[href="/about/"],a[href="/privacy-policy/"],a[href="/terms-of-use/"],a[href="/contact/"],a[href="/affiliate-ads-disclosure/"],a[href="/distance-calculator/"]').forEach(function(a){
   if(a.getAttribute('data-route'))return;
   var r=routeFromPath(a.getAttribute('href'));
   if(r){a.setAttribute('data-route',r);if(!isLiveHost())a.setAttribute('href',routeQuery(r))}
@@ -1305,6 +1349,23 @@ function updateSEO(route){
   ld={'@context':'https://schema.org','@graph':[
    {'@type':'CollectionPage','name':title,'description':desc,'url':SITE+routePath(route),'inLanguage':'en-IN'},
    crumbsLd([['Home','/'],[cname,routePath(route)]])]};
+ }else if(route==='distance'){
+  title='Distance Calculator India — Road Distance Between Cities | Budget Yatra India';
+  desc='Calculate the distance between Indian cities: straight-line km, estimated road distance and drive time for Delhi–Jaipur, Mumbai–Goa, Indore–Ujjain and more, with Google Maps directions.';
+  image=SITE+'/assets/train.jpg';imageAlt='Indian train journey — plan road distances between cities with Budget Yatra India';
+  imgW=845;imgH=440;imgType='image/jpeg';
+  ld={'@context':'https://schema.org','@graph':[
+   {'@type':'WebPage','name':title,'description':desc,'url':SITE+routePath(route),'inLanguage':'en-IN'},
+   {'@type':'WebApplication','name':'Budget Yatra India Distance Calculator','url':SITE+routePath(route),
+    'applicationCategory':'TravelApplication','operatingSystem':'Any','browserRequirements':'Requires JavaScript',
+    'description':desc,'inLanguage':'en-IN',
+    'offers':{'@type':'Offer','price':'0','priceCurrency':'INR'},
+    'publisher':{'@type':'Organization','name':'Budget Yatra India','url':SITE+'/'}},
+   {'@type':'FAQPage','mainEntity':[
+    {'@type':'Question','name':'How far is Delhi from Jaipur by road?','acceptedAnswer':{'@type':'Answer','text':'Delhi to Jaipur is about 280 km by road (estimate), roughly 4.5–5.5 hours of driving depending on route, traffic and breaks. The straight-line distance is about 235 km.'}},
+    {'@type':'Question','name':'How does this distance calculator estimate road distance?','acceptedAnswer':{'@type':'Answer','text':'It measures the straight-line (great-circle) distance between city coordinates, then estimates road distance with a winding factor — or a known approximate road distance for popular routes. Road figures are estimates; check Google Maps directions for the exact route before you travel.'}},
+    {'@type':'Question','name':'Is the drive time exact?','acceptedAnswer':{'@type':'Answer','text':'No. Drive time is an estimate based on typical average speeds for the distance. Traffic, ghats, tolls, weather and breaks can add hours, especially on hill and coastal routes.'}}]},
+   crumbsLd([['Home','/'],['Distance Calculator',routePath(route)]])]};
  }else if(route!=='home'){
   var pages={states:['All States — State-wise Budget Travel Guides | Budget Yatra India','Budget travel plans for all 28 states and 8 Union Territories of India, organised state by state with itemised cost tables. Goa, Madhya Pradesh, Uttar Pradesh, Rajasthan and Delhi guides live.'],
    about:['About Budget Yatra India','Budget Yatra India helps Indian travellers plan trips with honest, exact costs — state-wise guides, train tips and weekend itineraries for salaried travellers.'],
@@ -1636,6 +1697,238 @@ function post(id){
  +link('state:'+p.state,(p.state==='All India'?'All India guides →':'All '+p.state+' guides →'),'chip')+'</div>'
  +'<div class="grid">'+rel.map(relatedCard).join('')+'</div></section>';
 }
+/* ---------- distance calculator ---------- */
+var CITY_GROUPS=[
+ {label:'Guide destinations',cities:[
+  ['Banswara','Rajasthan',23.5461,74.4420,'post:weekend-ratlam','Weekend trips from Ratlam'],
+  ['Chittorgarh','Rajasthan',24.8887,74.6269,'post:weekend-ratlam','Weekend trips from Ratlam'],
+  ['Delhi','Delhi',28.6139,77.2090,'post:jaipur','Delhi to Jaipur guide'],
+  ['Indore','Madhya Pradesh',22.7196,75.8577,'post:sarafa','Indore Sarafa guide'],
+  ['Jaipur','Rajasthan',26.9124,75.7873,'post:jaipur','Delhi to Jaipur guide'],
+  ['Maheshwar','Madhya Pradesh',22.1766,75.5866,'post:maheshwar','Maheshwar 1-day guide'],
+  ['Mandsaur','Madhya Pradesh',24.0734,75.0699,'post:weekend-ratlam','Weekend trips from Ratlam'],
+  ['Mandu','Madhya Pradesh',22.3366,75.4053,'post:mandu','Mandu 2-day guide'],
+  ['Omkareshwar','Madhya Pradesh',22.2456,76.1511,'post:omkareshwar','Omkareshwar guide'],
+  ['Pachmarhi','Madhya Pradesh',22.4674,78.4346,'post:pachmarhi','Pachmarhi itinerary'],
+  ['Panaji (Goa)','Goa',15.4909,73.8278,'post:goa','Goa 3-day budget trip'],
+  ['Ratlam','Madhya Pradesh',23.3315,75.0367,'post:weekend-ratlam','Weekend trips from Ratlam'],
+  ['Ujjain','Madhya Pradesh',23.1765,75.7885,'post:ujjain','Ratlam to Ujjain guide'],
+  ['Varanasi','Uttar Pradesh',25.3176,82.9739,'post:varanasi','Varanasi 2-day guide']]},
+ {label:'North India',cities:[
+  ['Agra','Uttar Pradesh',27.1767,78.0081],['Amritsar','Punjab',31.6340,74.8723],
+  ['Ayodhya','Uttar Pradesh',26.7922,82.1998],['Chandigarh','Chandigarh',30.7333,76.7794],
+  ['Dehradun','Uttarakhand',30.3165,78.0322],['Gurugram','Haryana',28.4595,77.0266],
+  ['Haridwar','Uttarakhand',29.9457,78.1642],['Jaisalmer','Rajasthan',26.9154,70.9083],
+  ['Jodhpur','Rajasthan',26.2389,73.0243],['Kanpur','Uttar Pradesh',26.4499,80.3319],
+  ['Lucknow','Uttar Pradesh',26.8467,80.9462],['Ludhiana','Punjab',30.9010,75.8573],
+  ['Manali','Himachal Pradesh',32.2396,77.1887],['Mathura','Uttar Pradesh',27.4924,77.6737],
+  ['Nainital','Uttarakhand',29.3919,79.4542],['Prayagraj','Uttar Pradesh',25.4358,81.8463],
+  ['Pushkar','Rajasthan',26.4899,74.5511],['Rishikesh','Uttarakhand',30.0869,78.2676],
+  ['Shimla','Himachal Pradesh',31.1048,77.1734],['Srinagar','Jammu & Kashmir',34.0837,74.7973],
+  ['Udaipur','Rajasthan',24.5854,73.7125]]},
+ {label:'Central & West India',cities:[
+  ['Ahmedabad','Gujarat',23.0225,72.5714],['Bhopal','Madhya Pradesh',23.2599,77.4126],
+  ['Chhatrapati Sambhajinagar (Aurangabad)','Maharashtra',19.8762,75.3433],
+  ['Dwarka','Gujarat',22.2442,68.9685],['Gwalior','Madhya Pradesh',26.2183,78.1828],
+  ['Jabalpur','Madhya Pradesh',23.1815,79.9864],['Khajuraho','Madhya Pradesh',24.8318,79.9199],
+  ['Mumbai','Maharashtra',19.0760,72.8777],['Nagpur','Maharashtra',21.1458,79.0882],
+  ['Nashik','Maharashtra',19.9975,73.7898],['Pune','Maharashtra',18.5204,73.8567],
+  ['Raipur','Chhattisgarh',21.2514,81.6296],['Rajkot','Gujarat',22.3039,70.8022],
+  ['Somnath','Gujarat',20.8880,70.4013],['Surat','Gujarat',21.1702,72.8311],
+  ['Vadodara','Gujarat',22.3072,73.1812]]},
+ {label:'South India',cities:[
+  ['Bengaluru','Karnataka',12.9716,77.5946],['Chennai','Tamil Nadu',13.0827,80.2707],
+  ['Coimbatore','Tamil Nadu',11.0168,76.9558],['Hampi','Karnataka',15.3350,76.4600],
+  ['Hyderabad','Telangana',17.3850,78.4867],['Kochi','Kerala',9.9312,76.2673],
+  ['Kodaikanal','Tamil Nadu',10.2381,77.4892],['Madurai','Tamil Nadu',9.9252,78.1198],
+  ['Mangaluru','Karnataka',12.9141,74.8560],['Munnar','Kerala',10.0889,77.0595],
+  ['Mysuru','Karnataka',12.2958,76.6394],['Ooty','Tamil Nadu',11.4102,76.6950],
+  ['Puducherry','Puducherry',11.9416,79.8083],['Rameswaram','Tamil Nadu',9.2876,79.3129],
+  ['Thiruvananthapuram','Kerala',8.5241,76.9366],['Tirupati','Andhra Pradesh',13.6288,79.4192],
+  ['Vijayawada','Andhra Pradesh',16.5062,80.6480],['Visakhapatnam','Andhra Pradesh',17.6868,83.2185]]},
+ {label:'East & Northeast India',cities:[
+  ['Bhubaneswar','Odisha',20.2961,85.8245],['Darjeeling','West Bengal',27.0410,88.2663],
+  ['Gangtok','Sikkim',27.3314,88.6138],['Guwahati','Assam',26.1445,91.7362],
+  ['Kolkata','West Bengal',22.5726,88.3639],['Patna','Bihar',25.5941,85.1376],
+  ['Puri','Odisha',19.8135,85.8312],['Ranchi','Jharkhand',23.3441,85.3096],
+  ['Shillong','Meghalaya',25.5788,91.8933],['Siliguri','West Bengal',26.7271,88.3953]]}
+];
+var CITIES={};
+CITY_GROUPS.forEach(function(g){g.cities.forEach(function(c){
+ CITIES[c[0]]={name:c[0],state:c[1],lat:c[2],lon:c[3],guide:c[4]||null,guideLabel:c[5]||null};});});
+/* Approximate road distances for well-known routes (estimates, city centre to
+   city centre). Other pairs use a winding factor on the straight-line distance. */
+var KNOWN_ROAD_LIST=[
+ ['Delhi','Jaipur',280],['Delhi','Agra',230],['Agra','Jaipur',240],['Delhi','Chandigarh',250],
+ ['Delhi','Lucknow',555],['Delhi','Varanasi',810],['Delhi','Haridwar',220],['Delhi','Rishikesh',240],
+ ['Delhi','Shimla',350],['Delhi','Manali',540],['Delhi','Amritsar',450],
+ ['Jaipur','Udaipur',395],['Jaipur','Jodhpur',335],['Jodhpur','Udaipur',250],['Jodhpur','Jaisalmer',280],
+ ['Lucknow','Varanasi',320],['Varanasi','Prayagraj',120],['Patna','Varanasi',250],
+ ['Ahmedabad','Udaipur',260],['Ahmedabad','Surat',265],
+ ['Mumbai','Pune',150],['Mumbai','Nashik',165],['Mumbai','Panaji (Goa)',590],['Pune','Panaji (Goa)',450],
+ ['Bengaluru','Chennai',350],['Bengaluru','Mysuru',145],['Bengaluru','Hyderabad',570],
+ ['Chennai','Puducherry',150],['Hyderabad','Vijayawada',275],['Kochi','Munnar',130],
+ ['Madurai','Rameswaram',170],['Kolkata','Bhubaneswar',440],['Guwahati','Shillong',100],
+ ['Bhopal','Indore',195],['Bhopal','Pachmarhi',195],
+ ['Indore','Ujjain',55],['Indore','Maheshwar',95],['Indore','Mandu',97],['Indore','Omkareshwar',78],
+ ['Indore','Ratlam',141],['Ratlam','Ujjain',101],['Ujjain','Omkareshwar',140],
+ ['Maheshwar','Omkareshwar',65],['Mandu','Maheshwar',40],
+ ['Ratlam','Chittorgarh',205],['Ratlam','Mandsaur',89],['Ratlam','Banswara',84],['Ratlam','Mandu',125]
+];
+function pairKey(a,b){return [a,b].sort().join('|')}
+var KNOWN_ROAD={};
+KNOWN_ROAD_LIST.forEach(function(r){KNOWN_ROAD[pairKey(r[0],r[1])]=r[2]});
+var POPULAR_PAIRS=[
+ ['Delhi','Jaipur'],['Mumbai','Panaji (Goa)'],['Indore','Ujjain'],['Ratlam','Ujjain'],
+ ['Delhi','Agra'],['Bengaluru','Chennai'],['Mumbai','Pune'],['Indore','Mandu'],
+ ['Jaipur','Udaipur'],['Varanasi','Prayagraj'],['Delhi','Manali'],['Bengaluru','Mysuru']
+];
+function haversineKm(a,b){
+ var R=6371,toRad=function(d){return d*Math.PI/180};
+ var dLat=toRad(b.lat-a.lat),dLon=toRad(b.lon-a.lon);
+ var x=Math.sin(dLat/2)*Math.sin(dLat/2)
+  +Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.sin(dLon/2)*Math.sin(dLon/2);
+ return 2*R*Math.asin(Math.sqrt(x));
+}
+function round5(n){return Math.max(5,Math.round(n/5)*5)}
+function estimateRoad(a,b,straight){
+ var known=KNOWN_ROAD[pairKey(a.name,b.name)];
+ if(known)return {km:known,known:true,low:known,high:known};
+ var factor=straight<70?1.30:(straight<180?1.24:1.20);
+ return {km:round5(straight*factor),known:false,
+  low:round5(straight*1.12),high:round5(straight*1.38)};
+}
+function driveTimeRange(roadKm){
+ var speeds=roadKm<=80?[30,40]:(roadKm<=200?[40,55]:(roadKm<=500?[50,65]:[55,70]));
+ return [roadKm/speeds[1],roadKm/speeds[0]];
+}
+function fmtHours(h){
+ if(h<1)return Math.round(h*60)+' min';
+ var v=Math.round(h*10)/10;
+ return (v%1===0?v.toFixed(0):v.toFixed(1))+' hours';
+}
+function fmtTimeRange(t){
+ if(t[1]<1)return fmtHours(t[0])+'–'+fmtHours(t[1]);
+ if(t[0]<1)return fmtHours(t[0])+'–'+fmtHours(t[1]);
+ var lo=Math.round(t[0]*10)/10,hi=Math.round(t[1]*10)/10;
+ return (lo%1===0?lo.toFixed(0):lo.toFixed(1))+'–'+(hi%1===0?hi.toFixed(0):hi.toFixed(1))+' hours';
+}
+function cityOptions(selected){
+ return CITY_GROUPS.map(function(g){
+  return '<optgroup label="'+g.label+'">'+g.cities.map(function(c){
+   return '<option value="'+c[0]+'"'+(c[0]===selected?' selected':'')+'>'+c[0]+', '+c[1]+'</option>';
+  }).join('')+'</optgroup>';
+ }).join('');
+}
+function distancePage(){
+ var cityCount=Object.keys(CITIES).length;
+ app.innerHTML='<div class="calc-hero"><div class="wrap">'
+ +'<nav class="crumbs" aria-label="Breadcrumb">'+link('home','Home')+'<span>›</span><span>Distance calculator</span></nav>'
+ +'<p class="eyebrow">Free trip-planning tool</p>'
+ +'<h1>Distance calculator for Indian cities</h1>'
+ +'<p>How far is Jaipur from Delhi, Goa from Mumbai, or Ujjain from Indore? Pick two places to get the straight-line distance, an estimated road distance and drive time — then open the exact route in Google Maps.</p>'
+ +'<div class="stats"><div><b>'+cityCount+'</b><span>cities &amp; guide destinations</span></div>'
+ +'<div><b>'+POPULAR_PAIRS.length+'</b><span>popular routes below</span></div>'
+ +'<div><b>Free</b><span>no sign-up, works instantly</span></div></div>'
+ +'</div></div>'
+ +'<section><div class="wrap"><div class="calc-card" id="calculator">'
+ +'<form class="calc-form" id="calc-form">'
+ +'<div class="calc-field"><label for="calc-from">From</label><select id="calc-from" name="from">'+cityOptions('Delhi')+'</select></div>'
+ +'<button class="calc-swap" type="button" id="calc-swap" aria-label="Swap start and destination" title="Swap">⇄</button>'
+ +'<div class="calc-field"><label for="calc-to">To</label><select id="calc-to" name="to">'+cityOptions('Jaipur')+'</select></div>'
+ +'</form>'
+ +'<div class="calc-actions"><button class="btn" type="button" id="calc-go">Calculate distance</button>'
+ +'<span class="calc-note" style="margin:0">Road distance and drive time are estimates — always confirm the exact route before you travel.</span></div>'
+ +'<div class="calc-result" id="calc-result" aria-live="polite"></div>'
+ +'</div></div></section>'
+ +'<section><div class="wrap"><div class="sec-head"><div>'
+ +'<p class="eyebrow">Popular routes</p><h2>Distances people ask for most</h2>'
+ +'<p>Tap a route to load it in the calculator. Road figures are estimates, city centre to city centre.</p></div></div>'
+ +'<div class="pair-grid">'+POPULAR_PAIRS.map(function(pr){
+    var a=CITIES[pr[0]],b=CITIES[pr[1]];
+    var road=estimateRoad(a,b,haversineKm(a,b));
+    return '<button class="pair-btn" type="button" data-from="'+pr[0]+'" data-to="'+pr[1]+'">'
+     +'<b>'+pr[0]+' → '+pr[1]+'</b><span>Estimated road distance <em>≈ '+road.km+' km</em></span></button>';
+   }).join('')+'</div></div></section>'
+ +'<section><div class="wrap"><div class="calc-copy">'
+ +'<p class="eyebrow">How the estimate works</p><h2>Straight line first, road second</h2>'
+ +'<p>The calculator stores the latitude and longitude of each city and measures the <strong>straight-line (great-circle) distance</strong> between them — the distance as the crow flies. Roads are never that direct, so the <strong>estimated road distance</strong> applies a winding factor to that figure, or uses a known approximate road distance for popular routes such as Delhi–Jaipur (about 280 km). Drive time assumes typical average speeds for the distance and does not include traffic, toll queues, ghat sections or breaks.</p>'
+ +'<p>That makes this a planning tool, not a navigation tool: use it to decide whether a trip fits a weekend and roughly what the drive will cost in time, then open Google Maps directions from the result for the exact route, live traffic and tolls. For train-first budget plans, pair it with our '+link('post:irctc','IRCTC train booking tips')+' and the state guides.</p>'
+ +'</div>'
+ +'<div class="promise" style="margin-top:26px">'
+ +'<div><h3>1. Pick two places</h3><p>Major Indian cities plus every Budget Yatra guide destination — Mandu, Maheshwar, Omkareshwar, Pachmarhi, Ratlam and more.</p></div>'
+ +'<div><h3>2. Read the estimate</h3><p>Straight-line km, estimated road km and an estimated drive-time range, labelled as estimates throughout.</p></div>'
+ +'<div><h3>3. Confirm on Maps</h3><p>One tap opens Google Maps directions for the exact route before you book a cab, bus or train.</p></div>'
+ +'</div></div></section>'
+ +'<section><div class="wrap"><div class="calc-copy">'
+ +'<p class="eyebrow">Questions</p><h2>Distance calculator FAQs</h2>'
+ +'<details open><summary>How far is Delhi from Jaipur by road?</summary><p>About <strong>280 km by road (estimate)</strong>, roughly 4.5–5.5 hours of driving depending on route, traffic and breaks. The straight-line distance is about 235 km. Our '+link('post:jaipur','Delhi to Jaipur weekend guide')+' covers the train version with exact costs.</p></details>'
+ +'<details><summary>Why is the road distance longer than the straight-line distance?</summary><p>Roads bend around rivers, hills, towns and land boundaries, and highways rarely run point to point. The gap is small on expressway routes and large in the hills — which is why road figures here are estimates with a range where no known route figure exists.</p></details>'
+ +'<details><summary>Is the drive time exact?</summary><p>No — it is an estimate from typical average speeds. City traffic at either end, ghats, tolls, weather and meal breaks can add hours, especially on routes like Mumbai–Goa or Delhi–Manali. Check Google Maps on the day for live conditions.</p></details>'
+ +'<details><summary>Should I drive or take the train?</summary><p>For most budget trips under about 600 km with a direct train, the train wins on cost and lets you sleep. Driving makes sense for groups splitting fuel and tolls, or destinations without a station — Mandu and Maheshwar from Indore are the classic examples in our guides.</p></details>'
+ +'</div>'
+ +'<aside class="affiliate" aria-label="Travel essentials for the road">'
+ +'<p class="eyebrow">Travel essentials</p><h2>Long drive or train ride coming up?</h2>'
+ +'<p class="aff-intro">Two small things that earn their space on every Indian journey, each under ₹999.</p>'
+ +'<p class="aff-disclosure"><strong>Affiliate disclosure:</strong> As an Amazon Associate we earn from qualifying purchases. Links below go to Amazon.in with our tag (budgetyatrain-21) — same price for you. Prices change often; confirm on Amazon before buying.</p>'
+ +'<div class="aff-grid">'
+ +'<a class="aff-item" href="https://www.amazon.in/s?k=memory+foam+neck+pillow+travel&amp;tag=budgetyatrain-21" target="_blank" rel="nofollow sponsored noopener"><span class="aff-body"><b>Memory-foam neck pillow</b><span class="aff-desc">For overnight trains and long highway stretches — the single best comfort buy under ₹999.</span><em>Compare on Amazon.in ↗</em></span></a>'
+ +'<a class="aff-item" href="https://www.amazon.in/s?k=10000mah+power+bank+usb+c&amp;tag=budgetyatrain-21" target="_blank" rel="nofollow sponsored noopener"><span class="aff-body"><b>10,000 mAh power bank</b><span class="aff-desc">Maps, tickets and photos drain batteries fast. Roughly two full phone charges in your daypack.</span><em>Compare on Amazon.in ↗</em></span></a>'
+ +'</div><p class="calc-note">Full list with honest price estimates: '+link('post:train-gear','Best travel gear for train journeys under ₹999')+'.</p>'
+ +'</aside></div></section>'
+ +newsletter();
+ var fromSel=document.getElementById('calc-from'),toSel=document.getElementById('calc-to'),
+     result=document.getElementById('calc-result');
+ function calculate(){
+  var a=CITIES[fromSel.value],b=CITIES[toSel.value];
+  if(!a||!b)return;
+  if(a.name===b.name){
+   result.innerHTML='<h2>Pick two different places</h2><p class="calc-note">'
+    +a.name+' to '+a.name+' is 0 km — choose a different destination to see the distance, estimated road distance and drive time.</p>';
+   return;
+  }
+  var straight=haversineKm(a,b),road=estimateRoad(a,b,straight),time=driveTimeRange(road.km);
+  var maps='https://www.google.com/maps/dir/?api=1&amp;origin='
+   +encodeURIComponent(a.name+', '+a.state)+'&amp;destination='
+   +encodeURIComponent(b.name+', '+b.state)+'&amp;travelmode=driving';
+  var guideLinks='',seen={};
+  [b,a].forEach(function(c){
+   if(c.guide&&!seen[c.guide]){seen[c.guide]=1;
+    guideLinks+=link(c.guide,'Read: '+c.guideLabel+' →','btn ghost');}
+  });
+  result.innerHTML='<h2>'+a.name+' to '+b.name+' distance</h2>'
+   +'<div class="calc-stats">'
+   +'<div class="calc-stat"><span>Straight-line distance</span><b>'+Math.round(straight)+' km</b>'
+   +'<p>City centre to city centre, as the crow flies.</p></div>'
+   +'<div class="calc-stat"><span>Estimated road distance</span><b>≈ '+road.km+' km</b>'
+   +'<p>'+(road.known?'Estimate for this popular route. Confirm the exact route on Google Maps.'
+      :'Estimate — likely between '+road.low+' and '+road.high+' km depending on the route.')
+   +'</p></div>'
+   +'<div class="calc-stat"><span>Estimated drive time</span><b>'+fmtTimeRange(time)+'</b>'
+   +'<p>Estimate at typical average speeds, before traffic, tolls and breaks.'
+   +(road.km>350?' Plan a break or an overnight halt.':'')+'</p></div>'
+   +'</div>'
+   +'<div class="calc-links"><a class="btn" href="'+maps+'" target="_blank" rel="noopener">Open Google Maps directions ↗</a>'
+   +guideLinks+'</div>'
+   +'<p class="calc-note">Estimates checked against known routes in December 2026 — for example Delhi–Jaipur at about 280 km by road. Your exact start and end points within each city will shift the real distance.</p>';
+  fixAnchors();
+ }
+ document.getElementById('calc-go').addEventListener('click',calculate);
+ fromSel.addEventListener('change',calculate);
+ toSel.addEventListener('change',calculate);
+ document.getElementById('calc-swap').addEventListener('click',function(){
+  var t=fromSel.value;fromSel.value=toSel.value;toSel.value=t;calculate();
+ });
+ document.querySelectorAll('.pair-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   fromSel.value=btn.getAttribute('data-from');
+   toSel.value=btn.getAttribute('data-to');
+   calculate();
+   document.getElementById('calculator').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+ });
+ calculate();
+}
 function about(){
  app.innerHTML='<article class="article">'
  +link('home','← Home','back')
@@ -1768,6 +2061,7 @@ function render(route){
  else if(route.indexOf('state:')===0)statePage(route.slice(6));
  else if(route.indexOf('cat:')===0&&(stateInfo(route.slice(4))||route.slice(4)==='All India'))statePage(route.slice(4));
  else if(route.indexOf('cat:')===0)home(route.slice(4));
+ else if(route==='distance')distancePage();
  else if(route==='about')about();
  else if(route==='privacy')privacy();
  else if(route==='terms')terms();
