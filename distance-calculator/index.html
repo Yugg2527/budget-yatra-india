@@ -1844,7 +1844,7 @@ function distancePage(){
  +'<nav class="crumbs" aria-label="Breadcrumb">'+link('home','Home')+'<span>›</span><span>Distance &amp; travel cost calculator</span></nav>'
  +'<p class="eyebrow">Free trip-planning tool</p>'
  +'<h1>Distance &amp; travel cost calculator for Indian cities</h1>'
- +'<p>How far is Jaipur from Delhi, Goa from Mumbai, or Ujjain from Indore — and what will the drive cost? Pick two places, enter your fuel price and mileage, add a toll estimate, and get the one-way, round-trip and per-person cost.</p>'
+ +'<p>How far is Jaipur from Delhi, Goa from Mumbai, or Ujjain from Indore — and what will the drive cost? Pick two places, enter your fuel price and mileage, add a toll estimate, train fare, hotel and food budget — and get the full trip cost per person, by car or by train.</p>'
  +'<div class="stats"><div><b>'+cityCount+'</b><span>cities &amp; guide destinations</span></div>'
  +'<div><b>Fuel + toll</b><span>cost estimate included</span></div>'
  +'<div><b>Free</b><span>no sign-up, works instantly</span></div></div>'
@@ -1864,6 +1864,11 @@ function distancePage(){
  +'<div class="calc-field"><label for="calc-toll-amount">Toll amount (₹, one-way)</label><input id="calc-toll-amount" name="toll-amount" type="number" min="0" step="1" inputmode="decimal" value="0" disabled><p class="calc-hint">Used only when you choose “I know the toll”.</p></div>'
  +'<div class="calc-field"><label for="calc-people">People sharing the cost</label><input id="calc-people" name="people" type="number" min="1" max="20" step="1" inputmode="numeric" value="2"><p class="calc-hint">For the per-person split.</p></div>'
  +'</div>'
++'<div class="calc-field"><label for="calc-train-class">Train class (fare estimate)</label><select id="calc-train-class" name="train-class"><option value="general">General / Second Sitting</option><option value="sleeper" selected>Sleeper (SL)</option><option value="cc">Chair Car (CC)</option><option value="3ac">AC 3-Tier (3AC)</option><option value="2ac">AC 2-Tier (2AC)</option></select><p class="calc-hint">Rough per-km estimate only — actual fare depends on train type. Check IRCTC before booking.</p></div>'
+ +'<div class="calc-field"><label for="calc-nights">Nights of stay</label><input id="calc-nights" name="nights" type="number" min="0" max="30" step="1" inputmode="numeric" value="2"><p class="calc-hint">0 for a day trip with no hotel.</p></div>'
+ +'<div class="calc-field"><label for="calc-hotel-tier">Stay budget (per room, per night)</label><select id="calc-hotel-tier" name="hotel-tier"><option value="500">Hostel / dorm · ₹500</option><option value="1000" selected>Budget hotel · ₹1,000</option><option value="1800">Comfort hotel · ₹1,800</option><option value="3000">Premium hotel · ₹3,000</option></select><p class="calc-hint">Rooms needed = 1 room per 2 people, rounded up.</p></div>'
+ +'<div class="calc-field"><label for="calc-days">Trip days (for food)</label><input id="calc-days" name="days" type="number" min="1" max="30" step="1" inputmode="numeric" value="3"><p class="calc-hint">Usually nights + 1.</p></div>'
+ +'<div class="calc-field"><label for="calc-food">Food budget (₹ per person, per day)</label><input id="calc-food" name="food" type="number" min="0" step="50" inputmode="decimal" value="600"><p class="calc-hint">₹400 thali-only · ₹600 comfortable · ₹1,000 cafe-heavy.</p></div>'
  +'<div class="preset-row"><span>Mileage presets:</span>'
  +'<button class="preset-btn" type="button" data-mileage="45">Bike / scooter · 45</button>'
  +'<button class="preset-btn" type="button" data-mileage="18">Hatchback · 18</button>'
@@ -1921,6 +1926,7 @@ function distancePage(){
      tollModeEl=document.getElementById('calc-toll-mode'),
      tollAmountEl=document.getElementById('calc-toll-amount'),
      peopleEl=document.getElementById('calc-people'),
+     trainClassEl=document.getElementById('calc-train-class'),nightsEl=document.getElementById('calc-nights'),hotelTierEl=document.getElementById('calc-hotel-tier'),daysEl=document.getElementById('calc-days'),foodEl=document.getElementById('calc-food'),
      result=document.getElementById('calc-result');
  function syncDistance(){
   var a=CITIES[fromSel.value],b=CITIES[toSel.value];
@@ -2000,6 +2006,34 @@ function distancePage(){
    +'<tr class="total"><td>Total travel cost</td><td>'+fmtINR(total)+'</td><td>'+fmtINR(total*2)+'</td></tr>'
    +'<tr><td>Per person ('+people+' sharing)</td><td>'+fmtINR(total/people)+'</td><td>'+fmtINR(total*2/people)+'</td></tr>'
    +'</table>'
+  var trainRates={general:[0.40,'General / Second Sitting'],sleeper:[0.70,'Sleeper (SL)'],cc:[1.50,'Chair Car (CC)'], '3ac':[1.80,'AC 3-Tier (3AC)'],'2ac':[2.60,'AC 2-Tier (2AC)']};
+  var trainRate=trainRates[trainClassEl.value]||trainRates.sleeper;
+  var trainOneWay=Math.max(30,Math.round(km*trainRate[0]/5)*5);
+  var nights=Math.max(0,Math.floor(parseFloat(nightsEl.value)||0));
+  var days=Math.max(1,Math.floor(parseFloat(daysEl.value)||1));
+  var hotelPerNight=parseFloat(hotelTierEl.value)||1000;
+  var rooms=Math.ceil(people/2);
+  var stayTotal=nights*hotelPerNight*rooms;
+  var foodPerDay=Math.max(0,parseFloat(foodEl.value)||0);
+  var foodTotal=foodPerDay*days*people;
+  var carTripTotal=total*2+stayTotal+foodTotal;
+  var trainTripTotal=trainOneWay*2*people+stayTotal+foodTotal;
+  var trainPanel='<h3 style="margin:22px 0 8px">🚂 Train fare estimate — '+trainRate[1]+'</h3>'
+   +'<table class="cost-table"><tr><th>Train fare (estimate)</th><th>One-way</th><th>Round trip</th></tr>'
+   +'<tr><td>Per person</td><td>'+fmtINR(trainOneWay)+'</td><td>'+fmtINR(trainOneWay*2)+'</td></tr>'
+   +'<tr><td>All '+people+(people===1?' person':' people')+'</td><td>'+fmtINR(trainOneWay*people)+'</td><td>'+fmtINR(trainOneWay*2*people)+'</td></tr></table>'
+   +'<p class="calc-note">Rough estimate from distance only. Actual fare varies by train (Mail/Express, Superfast, Vande Bharat), quota and dynamic pricing — confirm on IRCTC.</p>'
+   +'<h3 style="margin:22px 0 8px">🏨 Stay + food estimate</h3>'
+   +'<table class="cost-table"><tr><th>Item</th><th>Total</th><th>Per person</th></tr>'
+   +'<tr><td>Stay — '+nights+' night(s) × '+rooms+' room(s) × '+fmtINR(hotelPerNight)+'</td><td>'+fmtINR(stayTotal)+'</td><td>'+fmtINR(stayTotal/people)+'</td></tr>'
+   +'<tr><td>Food — '+days+' day(s) × '+fmtINR(foodPerDay)+' × '+people+' person(s)</td><td>'+fmtINR(foodTotal)+'</td><td>'+fmtINR(foodTotal/people)+'</td></tr></table>'
+   +'<h3 style="margin:22px 0 8px">💰 Total trip cost summary (round trip + stay + food)</h3>'
+   +'<div class="cost-panel">'
+   +'<div><span>By car · total</span><b>'+fmtINR(carTripTotal)+'</b><p>Travel '+fmtINR(total*2)+' + stay '+fmtINR(stayTotal)+' + food '+fmtINR(foodTotal)+'</p></div>'
+   +'<div><span>By car · per person</span><b>'+fmtINR(carTripTotal/people)+'</b><p>Split between '+people+(people===1?' person':' people')+'</p></div>'
+   +'<div><span>By train · per person</span><b>'+fmtINR(trainTripTotal/people)+'</b><p>Total '+fmtINR(trainTripTotal)+' · '+(trainTripTotal<carTripTotal?'train is cheaper by '+fmtINR((carTripTotal-trainTripTotal)/people)+' per person':'car is cheaper by '+fmtINR((trainTripTotal-carTripTotal)/people)+' per person')+'</p></div>'
+   +'</div>';
+   +trainPanel
    +'<p class="calc-note"><strong>Toll:</strong> '+tollLabel+' Check the toll amount in Google Maps directions for your exact route before you leave.</p>'
    +'<div class="calc-links"><a class="btn" href="'+maps+'" target="_blank" rel="noopener">Open Google Maps directions ↗</a>'
    +guideLinks+'</div>'
@@ -2012,9 +2046,11 @@ function distancePage(){
  });
  fromSel.addEventListener('change',function(){syncDistance();calculate()});
  toSel.addEventListener('change',function(){syncDistance();calculate()});
- [distEl,fuelPriceEl,mileageEl,tollAmountEl,peopleEl].forEach(function(el){
+ [distEl,fuelPriceEl,mileageEl,tollAmountEl,peopleEl,nightsEl,daysEl,foodEl].forEach(function(el){
   el.addEventListener('input',calculate);
  });
+ trainClassEl.addEventListener('change',calculate);
+ hotelTierEl.addEventListener('change',calculate);
  tollModeEl.addEventListener('change',function(){
   tollAmountEl.disabled=tollModeEl.value!=='known';
   if(tollModeEl.value==='known')tollAmountEl.focus();
