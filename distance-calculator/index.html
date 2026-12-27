@@ -2033,11 +2033,11 @@ function distancePage(){
    +'<div><span>By car · per person</span><b>'+fmtINR(carTripTotal/people)+'</b><p>Split between '+people+(people===1?' person':' people')+'</p></div>'
    +'<div><span>By train · per person</span><b>'+fmtINR(trainTripTotal/people)+'</b><p>Total '+fmtINR(trainTripTotal)+' · '+(trainTripTotal<carTripTotal?'train is cheaper by '+fmtINR((carTripTotal-trainTripTotal)/people)+' per person':'car is cheaper by '+fmtINR((trainTripTotal-carTripTotal)/people)+' per person')+'</p></div>'
    +'</div>';
-   +trainPanel
+  result.innerHTML += trainPanel
    +'<p class="calc-note"><strong>Toll:</strong> '+tollLabel+' Check the toll amount in Google Maps directions for your exact route before you leave.</p>'
    +'<div class="calc-links"><a class="btn" href="'+maps+'" target="_blank" rel="noopener">Open Google Maps directions ↗</a>'
    +guideLinks+'</div>'
-   +'<p class="calc-note">Distance estimates checked against known routes in December 2026 — for example Delhi–Jaipur at about 280 km by road. Your exact start and end points within each city, traffic, AC use and driving style will shift the real distance, mileage and cost. Food, stay and parking are not included.</p>';
+   +'<p class="calc-note">Distance estimates checked against known routes in December 2026 — for example Delhi–Jaipur at about 280 km by road. Your exact start and end points within each city, traffic, AC use and driving style will shift the real distance, mileage and cost. Parking and entry tickets are not included.</p>';
   fixAnchors();
  }
  document.getElementById('calc-go').addEventListener('click',calculate);
